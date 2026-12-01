@@ -2,6 +2,11 @@
 
 Варіант 2. Vite, Pug, SCSS; методологія BEM + ITCSS. Сторінка зверстана за наданими фреймами; точна візуальна звірка та перевірка у браузері виконуються окремо.
 
+## Посилання
+
+- [Макет Figma — варіант Nothing](https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6802-139)
+- Адреса GitHub Pages після налаштування: https://pasha123531.github.io/landing-nothing/ (публікація ще перевіряється).
+
 ## Команди
 
 ```sh

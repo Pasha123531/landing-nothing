@@ -14,8 +14,13 @@ html(lang='en')
       href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&display=swap',
       rel='stylesheet'
     )
+    link(rel='icon', type='image/svg+xml', href='./icons/logo.svg')
     link(rel='stylesheet', href='/src/styles/main.scss')
   body
+    - const products = [];
+    - products.push({ image: 'recommended-phone', alt: 'Nothing Phone (1)', title: 'Phone (1)', mobileIntro: 'Designed with instinct, to bring joy back to the everyday. ', description: 'Through the Glyph Interface, a perfected OS and exceptional dual camera. All startlingly fast.', price: '$ 499.00' });
+    - products.push({ image: 'recommended-ear-2', alt: 'Nothing Ear (2)', title: 'Ear (2)', description: 'Perfecting the path from artist to ear. So that music sounds just as it was intended.', price: '$ 149.00' });
+    - products.push({ image: 'recommended-ear-stick', alt: 'Nothing Ear (stick)', title: 'Ear (stick)', description: 'Tech you can’t feel. Leaving just space for sound to come to life. Powered by custom sound technology.', price: '$ 119.00' });
     mixin photo(name, widths, width, height, alt, sizes, priority)
       - const makeSrcset = (ext) => widths.map((w) => `./optimized/${name}-${w}.${ext} ${w}w`).join(', ');
       - const mobileImages = { 'category-all-products-wide': [130, 260], 'category-all-products-small': [130, 260], 'category-audio-wide': [130, 260], 'category-accessories-wide': [130, 260], 'recommended-phone': [280, 560], 'about-banner': [320, 640] };
@@ -166,10 +171,15 @@ html(lang='en')
           a.c-menu__close(href='#top', aria-label='Close menu')
             include ../icons/close.svg
         nav.c-menu__nav(aria-label='Main navigation')
-          a.c-menu__link(href='#products') Products
-          a.c-menu__link(href='#categories') Store
-          a.c-menu__link(href='#menu') Login
-          a.c-menu__link(href='#menu') Cart(0)
+          ul.c-menu__list
+            li.c-menu__item
+              a.c-menu__link(href='#products') Products
+            li.c-menu__item
+              a.c-menu__link(href='#categories') Store
+            li.c-menu__item
+              a.c-menu__link(href='#menu') Login
+            li.c-menu__item
+              a.c-menu__link(href='#menu') Cart(0)
         a.c-menu__phone(href='tel:+123455555555') +1 234 5555-55-55
         a.c-menu__order(href='tel:+123455555555') Call to order
 
@@ -179,47 +189,23 @@ html(lang='en')
       )
         h2#recommended-title.c-section-title Recommended
         .o-grid.c-section__grid
-          article.c-product-card.o-grid__product
-            .c-product-card__image
-              +photo(
-                'recommended-phone',
-                [320, 640, 960, 1200],
-                1200,
-                1200,
-                'Nothing Phone (1)',
-                '(min-width: 1260px) 324px, (min-width: 744px) calc(100vw - 144px), calc(100vw - 40px)',
-              )
-            h3.c-product-card__title Phone (1)
-            p.c-product-card__description
-              span.c-product-card__mobile-intro Designed with instinct, to bring joy back to the everyday.&#32;
-              | Through the Glyph Interface, a perfected OS and exceptional dual camera. All startlingly fast.
-            p.c-product-card__price $ 499.00
-          article.c-product-card.o-grid__product
-            .c-product-card__image
-              +photo(
-                'recommended-ear-2',
-                [320, 640, 960, 1200],
-                1200,
-                1200,
-                'Nothing Ear (2)',
-                '(min-width: 1260px) 324px, (min-width: 744px) calc(100vw - 144px), calc(100vw - 40px)',
-              )
-            h3.c-product-card__title Ear (2)
-            p.c-product-card__description Perfecting the path from artist to ear. So that music sounds just as it was intended.
-            p.c-product-card__price $ 149.00
-          article.c-product-card.o-grid__product
-            .c-product-card__image
-              +photo(
-                'recommended-ear-stick',
-                [320, 640, 960, 1200],
-                1200,
-                1200,
-                'Nothing Ear (stick)',
-                '(min-width: 1260px) 324px, (min-width: 744px) calc(100vw - 144px), calc(100vw - 40px)',
-              )
-            h3.c-product-card__title Ear (stick)
-            p.c-product-card__description Tech you can’t feel. Leaving just space for sound to come to life. Powered by custom sound technology.
-            p.c-product-card__price $ 119.00
+          each product in products
+            article.c-product-card.o-grid__product
+              .c-product-card__image
+                +photo(
+                  product.image,
+                  [320, 640, 960, 1200],
+                  1200,
+                  1200,
+                  product.alt,
+                  '(min-width: 1260px) 324px, (min-width: 744px) calc(100vw - 144px), calc(100vw - 40px)',
+                )
+              h3.c-product-card__title= product.title
+              p.c-product-card__description
+                if product.mobileIntro
+                  span.c-product-card__mobile-intro= product.mobileIntro
+                | #{ product.description }
+              p.c-product-card__price= product.price
 
       section#categories.c-section.c-section--categories.o-container(
         aria-labelledby='categories-title'
@@ -307,6 +293,7 @@ html(lang='en')
             br
             | No confusing tech-speak. No silly product names. Just artistry, passion and trust. And products we’re proud to share with our friends and family. Simple.
           p.c-about__paragraph Because beautiful tech shouldn’t be complicated.
+    footer
       section#contacts.c-contact.o-container(aria-labelledby='contact-title')
         h2#contact-title.c-section-title Contact us
         .o-grid.c-contact__grid
