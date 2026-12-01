@@ -1,0 +1,54 @@
+@use '../2-tools/mq';
+
+.o-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+
+  &--debug {
+    background-image: linear-gradient(
+      to right,
+      rgb(255 0 0 / 10%) calc(100% - var(--grid-gutter)),
+      transparent calc(100% - var(--grid-gutter))
+    );
+    background-repeat: repeat-x;
+    background-size: calc((100% + var(--grid-gutter)) / var(--grid-columns))
+      100%;
+  }
+
+  &__full,
+  &__product {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  &__wide,
+  &__narrow {
+    grid-column: span 1;
+    min-width: 0;
+  }
+
+  @include mq.mq(tablet) {
+    &__wide {
+      grid-column: span 4;
+    }
+
+    &__narrow {
+      grid-column: span 2;
+    }
+  }
+
+  @include mq.mq(desktop) {
+    &__product {
+      grid-column: span 4;
+    }
+
+    &__wide {
+      grid-column: span 8;
+    }
+
+    &__narrow {
+      grid-column: span 4;
+    }
+  }
+}
