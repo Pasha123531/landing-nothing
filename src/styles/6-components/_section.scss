@@ -4,7 +4,7 @@
   padding-top: 64px;
 
   &--categories {
-    padding-top: 96px;
+    padding-top: 90px;
   }
 
   &__grid {
@@ -21,7 +21,7 @@
     padding-top: 120px;
 
     &--categories {
-      padding-top: 120px;
+      padding-top: 116px;
     }
 
     &__button {
@@ -35,6 +35,10 @@
   }
 
   @include mq.mq(desktop) {
+    &--categories {
+      padding-top: 127px;
+    }
+
     &__button {
       width: calc((100% - 48px) / 3);
     }

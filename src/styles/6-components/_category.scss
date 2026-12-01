@@ -3,6 +3,10 @@
 .c-category {
   margin-top: 40px;
 
+  &:first-of-type {
+    margin-top: 46px;
+  }
+
   &__image {
     position: relative;
     min-width: 0;
@@ -29,6 +33,10 @@
 
   @include mq.mq(tablet) {
     margin-top: 56px;
+
+    &:first-of-type {
+      margin-top: 56px;
+    }
 
     &__title {
       font-size: 24px;

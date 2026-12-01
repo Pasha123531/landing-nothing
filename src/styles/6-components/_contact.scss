@@ -1,7 +1,7 @@
 @use '../2-tools/mq';
 
 .c-contact {
-  padding-block: 96px 64px;
+  padding-block: 99px 66px;
 
   &__grid {
     row-gap: 48px;
@@ -51,10 +51,20 @@
   }
 
   @include mq.mq(tablet) {
-    padding-block: 120px;
+    padding-block: 114px 155px;
+
+    &__grid {
+      margin-top: 55px;
+    }
   }
 
   @include mq.mq(desktop) {
+    padding-block: 120px;
+
+    &__grid {
+      margin-top: 52px;
+    }
+
     &__form {
       grid-column: 1 / 6;
     }

@@ -23,7 +23,7 @@
   }
 
   @include mq.mq(tablet) {
-    padding-top: 64px;
+    padding-top: 58px;
 
     &__title {
       grid-column: 1 / 4;
@@ -36,6 +36,8 @@
   }
 
   @include mq.mq(desktop) {
+    padding-top: 57px;
+
     &__title {
       grid-column: 1 / 7;
     }
