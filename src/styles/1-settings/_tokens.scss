@@ -1,0 +1,69 @@
+// Значення з переданих фреймів Figma; непідтверджені параметри не додавалися.
+$color-text: #292929;
+$font-heading: 'Space Grotesk', sans-serif;
+$font-body: 'Space Mono', monospace;
+$font-weight-regular: 400;
+$font-weight-bold: 700;
+$body-font-size: 16px;
+$body-line-height: 1.4;
+$hero-heading-desktop: 56px;
+$hero-heading-tablet: 48px;
+$hero-heading-line-height: 1;
+$letter-spacing-default: 0;
+$grid: (
+  mobile: (
+    frame: 320px,
+    columns: 2,
+    column: 130px,
+    gutter: 20px,
+    margin: 20px,
+  ),
+  tablet: (
+    frame: 744px,
+    columns: 6,
+    column: 80px,
+    gutter: 24px,
+    margin: 72px,
+  ),
+  desktop: (
+    frame: 1260px,
+    columns: 12,
+    column: 63px,
+    gutter: 24px,
+    margin: 120px,
+  ),
+);
+
+:root {
+  --color-text: #{$color-text};
+  --font-heading: #{$font-heading};
+  --font-body: #{$font-body};
+  --font-weight-regular: #{$font-weight-regular};
+  --font-weight-bold: #{$font-weight-bold};
+  --body-font-size: #{$body-font-size};
+  --body-line-height: #{$body-line-height};
+  --hero-heading-desktop: #{$hero-heading-desktop};
+  --hero-heading-tablet: #{$hero-heading-tablet};
+  --hero-heading-line-height: #{$hero-heading-line-height};
+  --letter-spacing-default: #{$letter-spacing-default};
+  --grid-columns: 2;
+  --grid-gutter: 20px;
+  --page-margin: 20px;
+}
+
+// Точки переходу обрані за ширинами фреймів, а не виміряні у Figma.
+@media (min-width: 744px) {
+  :root {
+    --grid-columns: 6;
+    --grid-gutter: 24px;
+    --page-margin: 72px;
+  }
+}
+
+@media (min-width: 1260px) {
+  :root {
+    --grid-columns: 12;
+    --grid-gutter: 24px;
+    --page-margin: 120px;
+  }
+}

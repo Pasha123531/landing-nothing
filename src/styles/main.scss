@@ -1,4 +1,7 @@
+@use '1-settings/tokens';
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  color: var(--color-text);
+  font-family: var(--font-body);
 }
