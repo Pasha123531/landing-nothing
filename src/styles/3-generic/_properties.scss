@@ -1,0 +1,36 @@
+@use '../1-settings/tokens';
+@use '../2-tools/mq';
+
+:root {
+  --color-text: #{tokens.$color-text};
+  --font-heading: #{tokens.$font-heading};
+  --font-body: #{tokens.$font-body};
+  --font-weight-regular: #{tokens.$font-weight-regular};
+  --font-weight-bold: #{tokens.$font-weight-bold};
+  --body-font-size: #{tokens.$body-font-size};
+  --body-line-height: #{tokens.$body-line-height};
+  --hero-heading-desktop: #{tokens.$hero-heading-desktop};
+  --hero-heading-tablet: #{tokens.$hero-heading-tablet};
+  --hero-heading-line-height: #{tokens.$hero-heading-line-height};
+  --letter-spacing-default: #{tokens.$letter-spacing-default};
+  --grid-columns: 2;
+  --grid-gutter: 20px;
+  --page-margin: 20px;
+}
+
+// Точки переходу обрані за ширинами фреймів, а не виміряні у Figma.
+@include mq.mq(tablet) {
+  :root {
+    --grid-columns: 6;
+    --grid-gutter: 24px;
+    --page-margin: 72px;
+  }
+}
+
+@include mq.mq(desktop) {
+  :root {
+    --grid-columns: 12;
+    --grid-gutter: 24px;
+    --page-margin: 120px;
+  }
+}

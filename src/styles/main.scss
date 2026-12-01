@@ -1,7 +1,9 @@
+// ITCSS: від налаштувань до утиліт.
 @use '1-settings/tokens';
-
-body {
-  margin: 0;
-  color: var(--color-text);
-  font-family: var(--font-body);
-}
+@use '2-tools/mq';
+@use '3-generic/properties';
+@use '3-generic/reset';
+@use '4-elements/base';
+@use '5-objects' as objects;
+@use '6-components/section-title';
+@use '7-utilities/visually-hidden';

@@ -2,7 +2,7 @@
   "extends": ["stylelint-config-standard-scss"],
   "rules": {
     "selector-class-pattern": [
-      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      "^(o|c|u)-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?$",
       {
         "resolveNestedSelectors": true
       }
@@ -11,5 +11,19 @@
     "selector-max-id": 0,
     "declaration-no-important": true,
     "media-feature-range-notation": "prefix"
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/styles/7-utilities/**/*.scss"],
+      "rules": {
+        "declaration-no-important": null
+      }
+    },
+    {
+      "files": ["src/styles/6-components/**/*.scss"],
+      "rules": {
+        "selector-max-type": 0
+      }
+    }
+  ]
 }

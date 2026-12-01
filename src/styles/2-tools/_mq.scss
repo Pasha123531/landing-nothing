@@ -1,0 +1,12 @@
+@use 'sass:map';
+@use '../1-settings/tokens';
+
+@mixin mq($breakpoint) {
+  @if not map.has-key(tokens.$breakpoints, $breakpoint) {
+    @error 'Невідомий брейкпоінт: #{$breakpoint}';
+  }
+
+  @media (min-width: map.get(tokens.$breakpoints, $breakpoint)) {
+    @content;
+  }
+}

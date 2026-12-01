@@ -34,36 +34,8 @@ $grid: (
   ),
 );
 
-:root {
-  --color-text: #{$color-text};
-  --font-heading: #{$font-heading};
-  --font-body: #{$font-body};
-  --font-weight-regular: #{$font-weight-regular};
-  --font-weight-bold: #{$font-weight-bold};
-  --body-font-size: #{$body-font-size};
-  --body-line-height: #{$body-line-height};
-  --hero-heading-desktop: #{$hero-heading-desktop};
-  --hero-heading-tablet: #{$hero-heading-tablet};
-  --hero-heading-line-height: #{$hero-heading-line-height};
-  --letter-spacing-default: #{$letter-spacing-default};
-  --grid-columns: 2;
-  --grid-gutter: 20px;
-  --page-margin: 20px;
-}
-
-// Точки переходу обрані за ширинами фреймів, а не виміряні у Figma.
-@media (min-width: 744px) {
-  :root {
-    --grid-columns: 6;
-    --grid-gutter: 24px;
-    --page-margin: 72px;
-  }
-}
-
-@media (min-width: 1260px) {
-  :root {
-    --grid-columns: 12;
-    --grid-gutter: 24px;
-    --page-margin: 120px;
-  }
-}
+// Ширини фреймів використані як точки переходу реалізації.
+$breakpoints: (
+  tablet: 744px,
+  desktop: 1260px,
+);
