@@ -5,7 +5,7 @@
 ## Посилання
 
 - [Макет Figma — варіант Nothing](https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6802-139)
-- Адреса GitHub Pages після налаштування: https://pasha123531.github.io/landing-nothing/ (публікація ще перевіряється).
+- [Опублікована сторінка GitHub Pages](https://pasha123531.github.io/landing-nothing/).
 
 ## Команди
 
@@ -103,3 +103,24 @@ npm run format
 ### 1260px
 
 ![Початкове накладання для 1260px](docs/pixel-perfect/before-1260.webp)
+
+## Результати перевірки
+
+W3C Nu Html Checker: **0 помилок і 0 попереджень** для опублікованої сторінки.
+
+![Результат W3C Nu Html Checker](docs/audit/w3c.png)
+
+PageSpeed Insights, звіт від 1 грудня 2026 року. Показники можуть змінюватися між запусками.
+
+| Версія    | Ефективність | Доступність | Оптимальні методи | SEO |
+| --------- | -----------: | ----------: | ----------------: | --: |
+| Мобільна  |          100 |          95 |               100 | 100 |
+| Комп’ютер |          100 |          95 |               100 | 100 |
+
+### PageSpeed: мобільна версія
+
+![PageSpeed Insights — мобільна версія](docs/audit/pagespeed-mobile.png)
+
+### PageSpeed: комп’ютерна версія
+
+![PageSpeed Insights — комп’ютерна версія](docs/audit/pagespeed-desktop.png)
