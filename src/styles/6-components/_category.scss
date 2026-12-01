@@ -1,0 +1,37 @@
+@use '../2-tools/mq';
+
+.c-category {
+  margin-top: 40px;
+
+  &__image {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  &__image.o-grid__narrow {
+    aspect-ratio: 1;
+  }
+
+  &__image > .c-media {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__title {
+    margin: 16px 0 0;
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  @include mq.mq(tablet) {
+    margin-top: 56px;
+
+    &__title {
+      font-size: 24px;
+    }
+  }
+}

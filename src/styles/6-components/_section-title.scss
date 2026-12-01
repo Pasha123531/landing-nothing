@@ -1,3 +1,35 @@
+@use '../2-tools/mq';
+
 .c-section-title {
+  margin: 0;
   font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+
+  &__desktop-break,
+  &__tablet-break {
+    display: none;
+  }
+
+  @include mq.mq(tablet) {
+    font-size: 40px;
+
+    &__tablet-break {
+      display: initial;
+    }
+  }
+
+  @include mq.mq(desktop) {
+    font-size: 48px;
+
+    &__tablet-break {
+      display: none;
+    }
+
+    &__desktop-break {
+      display: initial;
+    }
+  }
 }

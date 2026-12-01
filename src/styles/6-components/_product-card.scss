@@ -1,0 +1,38 @@
+@use '../2-tools/mq';
+
+.c-product-card {
+  &__image {
+    overflow: hidden;
+    border-radius: 4px;
+    aspect-ratio: 1;
+  }
+
+  &__title,
+  &__price {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  &__title {
+    margin-top: 24px;
+  }
+
+  &__price {
+    font-size: 16px;
+  }
+
+  @include mq.mq(desktop) {
+    &__mobile-intro {
+      display: none;
+    }
+  }
+
+  &__description {
+    margin: 8px 0 12px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+}

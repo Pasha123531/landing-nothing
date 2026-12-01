@@ -26,13 +26,20 @@ for (const file of originals) {
     maxWidth,
   ];
   const name = path.parse(file).name;
+  const heroQuality = name === 'hero' || name === 'hero-tablet';
 
   await mkdir(outputDir, { recursive: true });
   for (const width of widths) {
     const base = path.join(outputDir, `${name}-${width}`);
     const resized = source.clone().resize({ width, withoutEnlargement: true });
-    await resized.clone().avif({ quality: 55 }).toFile(`${base}.avif`);
-    await resized.clone().webp({ quality: 80 }).toFile(`${base}.webp`);
+    await resized
+      .clone()
+      .avif({ quality: heroQuality ? 72 : 55 })
+      .toFile(`${base}.avif`);
+    await resized
+      .clone()
+      .webp({ quality: heroQuality ? 86 : 80 })
+      .toFile(`${base}.webp`);
     if (hasAlpha) {
       await resized.png().toFile(`${base}.png`);
     } else {

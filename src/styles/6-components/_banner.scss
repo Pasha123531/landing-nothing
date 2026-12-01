@@ -1,0 +1,16 @@
+@use '../2-tools/mq';
+
+.c-banner {
+  height: 200px;
+  margin-top: 96px;
+  overflow: hidden;
+
+  @include mq.mq(tablet) {
+    height: 400px;
+    margin-top: 120px;
+  }
+
+  @include mq.mq(desktop) {
+    height: 460px;
+  }
+}

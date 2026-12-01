@@ -3,14 +3,341 @@ html(lang='en')
   head
     meta(charset='utf-8')
     meta(name='viewport', content='width=device-width, initial-scale=1')
-    title Nothing — Laboratory 10
+    meta(
+      name='description',
+      content='Discover Nothing phones, audio products and accessories.'
+    )
+    title Nothing — Bring joy back to the everyday
     link(rel='preconnect', href='https://fonts.googleapis.com')
     link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
     link(
-      href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Space+Mono:wght@400;700&display=swap',
+      href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&display=swap',
       rel='stylesheet'
     )
     link(rel='stylesheet', href='/src/styles/main.scss')
   body
-    main.o-container.o-grid
-      h1.c-section-title.o-grid__full Laboratory 10 — Nothing
+    mixin photo(name, widths, width, height, alt, sizes, priority)
+      - const makeSrcset = (ext) => widths.map((w) => `./optimized/${name}-${w}.${ext} ${w}w`).join(', ');
+      - const mobileImages = { 'category-all-products-wide': [130, 260], 'category-all-products-small': [130, 260], 'category-audio-wide': [130, 260], 'category-accessories-wide': [130, 260], 'recommended-phone': [280, 560], 'about-banner': [320, 640] };
+      - const mobileWidths = mobileImages[name];
+      - const mobileSize = name === 'about-banner' ? '100vw' : name === 'recommended-phone' ? 'calc(100vw - 40px)' : 'calc((100vw - 60px) / 2)';
+      - const mobileSrcset = (ext) => mobileWidths.map((w) => `./optimized/${name}-mobile-${w}.${ext} ${w}w`).join(', ');
+      picture.c-media
+        if mobileWidths
+          source(
+            media='(max-width: 743px)',
+            type='image/avif',
+            srcset=mobileSrcset('avif'),
+            sizes=mobileSize
+          )
+          source(
+            media='(max-width: 743px)',
+            type='image/webp',
+            srcset=mobileSrcset('webp'),
+            sizes=mobileSize
+          )
+          source(
+            media='(max-width: 743px)',
+            type='image/png',
+            srcset=mobileSrcset('png'),
+            sizes=mobileSize
+          )
+        if name === 'hero'
+          source(
+            media='(max-width: 743px)',
+            type='image/avif',
+            srcset='./optimized/hero-mobile-320.avif 320w, ./optimized/hero-mobile-640.avif 640w',
+            sizes='max(100vw, 57vh, 320px)'
+          )
+          source(
+            media='(max-width: 743px)',
+            type='image/webp',
+            srcset='./optimized/hero-mobile-320.webp 320w, ./optimized/hero-mobile-640.webp 640w',
+            sizes='max(100vw, 57vh, 320px)'
+          )
+          source(
+            media='(max-width: 743px)',
+            type='image/png',
+            srcset='./optimized/hero-mobile-320.png 320w, ./optimized/hero-mobile-640.png 640w',
+            sizes='max(100vw, 57vh, 320px)'
+          )
+          source(
+            media='(min-width: 744px) and (max-width: 1259px)',
+            type='image/avif',
+            srcset='./optimized/hero-tablet-640.avif 640w, ./optimized/hero-tablet-960.avif 960w, ./optimized/hero-tablet-1488.avif 1488w',
+            sizes='max(100vw, 75vh, 745px)'
+          )
+          source(
+            media='(min-width: 744px) and (max-width: 1259px)',
+            type='image/webp',
+            srcset='./optimized/hero-tablet-640.webp 640w, ./optimized/hero-tablet-960.webp 960w, ./optimized/hero-tablet-1488.webp 1488w',
+            sizes='max(100vw, 75vh, 745px)'
+          )
+          source(
+            media='(min-width: 744px) and (max-width: 1259px)',
+            type='image/jpeg',
+            srcset='./optimized/hero-tablet-640.jpg 640w, ./optimized/hero-tablet-960.jpg 960w, ./optimized/hero-tablet-1488.jpg 1488w',
+            sizes='max(100vw, 75vh, 745px)'
+          )
+        source(type='image/avif', srcset=makeSrcset('avif'), sizes=sizes)
+        source(type='image/webp', srcset=makeSrcset('webp'), sizes=sizes)
+        img.c-media__image(
+          src=`./optimized/${name}-${widths[widths.length - 1]}.png`,
+          srcset=makeSrcset('png'),
+          sizes=sizes,
+          width=width,
+          height=height,
+          alt=alt,
+          loading=priority ? 'eager' : 'lazy',
+          fetchpriority=priority ? 'high' : 'auto',
+          decoding='async'
+        )
+
+    header#top.c-hero
+      .c-hero__image
+        +photo(
+          'hero',
+          [320, 640, 960, 1260, 1920, 2048],
+          2048,
+          1170,
+          'A woman holding a Nothing phone',
+          'max(100vw, 175vh, 995px)',
+          true,
+        )
+      .c-header.o-container
+        a.c-header__logo(href='#top', aria-label='Nothing, back to top')
+          img.c-header__logo-image(
+            src='./icons/logo.svg',
+            alt='Nothing',
+            width='172',
+            height='24'
+          )
+        .c-header__actions
+          a.c-header__phone(
+            href='tel:+123455555555',
+            aria-label='Call +1 234 5555-55-55'
+          )
+            span.c-header__phone-number +1 234 5555-55-55
+            include ../icons/phone.svg
+          a.c-header__menu(href='#menu', aria-label='Open menu')
+            svg(
+              viewBox='0 0 24 24',
+              width='24',
+              height='24',
+              aria-hidden='true'
+            )
+              rect.c-header__menu-top(
+                x='3',
+                y='6',
+                width='18',
+                height='2',
+                rx='1',
+                fill='currentColor'
+              )
+              rect(
+                x='3',
+                y='11',
+                width='18',
+                height='2',
+                rx='1',
+                fill='currentColor'
+              )
+              rect.c-header__menu-bottom(
+                x='3',
+                y='16',
+                width='18',
+                height='2',
+                rx='1',
+                fill='currentColor'
+              )
+      .c-hero__content.o-container
+        h1.c-hero__title Bring joy back to the everyday
+
+    aside#menu.c-menu(aria-label='Main menu')
+      .c-menu__inner.o-container
+        .c-menu__header
+          a.c-menu__logo(href='#top', aria-label='Nothing, back to top')
+            img.c-menu__logo-image(
+              src='./icons/logo.svg',
+              alt='Nothing',
+              width='172',
+              height='24'
+            )
+          a.c-menu__close(href='#top', aria-label='Close menu')
+            include ../icons/close.svg
+        nav.c-menu__nav(aria-label='Main navigation')
+          a.c-menu__link(href='#products') Products
+          a.c-menu__link(href='#categories') Store
+          a.c-menu__link(href='#menu') Login
+          a.c-menu__link(href='#menu') Cart(0)
+        a.c-menu__phone(href='tel:+123455555555') +1 234 5555-55-55
+        a.c-menu__order(href='tel:+123455555555') Call to order
+
+    main
+      section#products.c-section.o-container(
+        aria-labelledby='recommended-title'
+      )
+        h2#recommended-title.c-section-title Recommended
+        .o-grid.c-section__grid
+          article.c-product-card.o-grid__product
+            .c-product-card__image
+              +photo(
+                'recommended-phone',
+                [320, 640, 960, 1200],
+                1200,
+                1200,
+                'Nothing Phone (1)',
+                '(min-width: 1260px) 324px, (min-width: 744px) calc(100vw - 144px), calc(100vw - 40px)',
+              )
+            h3.c-product-card__title Phone (1)
+            p.c-product-card__description
+              span.c-product-card__mobile-intro Designed with instinct, to bring joy back to the everyday.&#32;
+              | Through the Glyph Interface, a perfected OS and exceptional dual camera. All startlingly fast.
+            p.c-product-card__price $ 499.00
+          article.c-product-card.o-grid__product
+            .c-product-card__image
+              +photo(
+                'recommended-ear-2',
+                [320, 640, 960, 1200],
+                1200,
+                1200,
+                'Nothing Ear (2)',
+                '(min-width: 1260px) 324px, (min-width: 744px) calc(100vw - 144px), calc(100vw - 40px)',
+              )
+            h3.c-product-card__title Ear (2)
+            p.c-product-card__description Perfecting the path from artist to ear. So that music sounds just as it was intended.
+            p.c-product-card__price $ 149.00
+          article.c-product-card.o-grid__product
+            .c-product-card__image
+              +photo(
+                'recommended-ear-stick',
+                [320, 640, 960, 1200],
+                1200,
+                1200,
+                'Nothing Ear (stick)',
+                '(min-width: 1260px) 324px, (min-width: 744px) calc(100vw - 144px), calc(100vw - 40px)',
+              )
+            h3.c-product-card__title Ear (stick)
+            p.c-product-card__description Tech you can’t feel. Leaving just space for sound to come to life. Powered by custom sound technology.
+            p.c-product-card__price $ 119.00
+
+      section#categories.c-section.c-section--categories.o-container(
+        aria-labelledby='categories-title'
+      )
+        h2#categories-title.c-section-title Browse Nothing&#32;<br class="c-section-title__desktop-break">products&#32;<br class="c-section-title__tablet-break">by category
+        .c-category
+          .o-grid.c-category__images
+            .c-category__image.o-grid__wide
+              +photo(
+                'category-all-products-wide',
+                [320, 640, 960, 1260, 1344],
+                1344,
+                648,
+                'Blue birds perched on a Nothing phone',
+                '(min-width: 1260px) 672px, (min-width: 744px) calc((100vw - 144px) * 0.66), calc((100vw - 60px) / 2)',
+              )
+            .c-category__image.o-grid__narrow
+              +photo(
+                'category-all-products-small',
+                [320, 640, 648],
+                648,
+                648,
+                'A hand holding Nothing Ear earbuds',
+                '(min-width: 1260px) 324px, (min-width: 744px) calc((100vw - 144px) * 0.33), calc((100vw - 60px) / 2)',
+              )
+          h3.c-category__title All products
+        .c-category
+          .o-grid.c-category__images
+            .c-category__image.o-grid__narrow
+              +photo(
+                'category-audio-small',
+                [320, 640, 648],
+                648,
+                648,
+                'Nothing earbud',
+                '(min-width: 1260px) 324px, (min-width: 744px) calc((100vw - 144px) * 0.33), calc((100vw - 60px) / 2)',
+              )
+            .c-category__image.o-grid__wide
+              +photo(
+                'category-audio-wide',
+                [320, 640, 960, 1260, 1344],
+                1344,
+                648,
+                'A hand holding Nothing Ear (stick)',
+                '(min-width: 1260px) 672px, (min-width: 744px) calc((100vw - 144px) * 0.66), calc((100vw - 60px) / 2)',
+              )
+          h3.c-category__title Audio
+        .c-category
+          .o-grid.c-category__images
+            .c-category__image.o-grid__wide
+              +photo(
+                'category-accessories-wide',
+                [320, 640, 960, 1260, 1344],
+                1344,
+                648,
+                'Black Nothing phone',
+                '(min-width: 1260px) 672px, (min-width: 744px) calc((100vw - 144px) * 0.66), calc((100vw - 60px) / 2)',
+              )
+            .c-category__image.o-grid__narrow
+              +photo(
+                'category-accessories-small',
+                [320, 640, 648],
+                648,
+                648,
+                'Nothing power adapter',
+                '(min-width: 1260px) 324px, (min-width: 744px) calc((100vw - 144px) * 0.33), calc((100vw - 60px) / 2)',
+              )
+          h3.c-category__title Accessories
+        a.c-button.c-section__button(href='#products') View all
+
+      .c-banner
+        +photo(
+          'about-banner',
+          [320, 640, 960, 1260, 1920, 2048],
+          2048,
+          747,
+          '',
+          '100vw',
+        )
+      section#about.c-about.o-container.o-grid(aria-labelledby='about-title')
+        h2#about-title.c-section-title.c-about__title About us
+        .c-about__text
+          p.c-about__paragraph We’re a London-based tech company on a mission to remove barriers between people and technology.
+          p.c-about__paragraph To do this, we’re crafting intuitive, flawlessly connected products that improve our lives without getting in the way.
+            br
+            | No confusing tech-speak. No silly product names. Just artistry, passion and trust. And products we’re proud to share with our friends and family. Simple.
+          p.c-about__paragraph Because beautiful tech shouldn’t be complicated.
+      section#contacts.c-contact.o-container(aria-labelledby='contact-title')
+        h2#contact-title.c-section-title Contact us
+        .o-grid.c-contact__grid
+          form.c-contact__form(action='#contacts', method='get')
+            label.u-visually-hidden(for='name') Name
+            input#name.c-field(
+              type='text',
+              name='name',
+              placeholder='Name',
+              autocomplete='name',
+              required
+            )
+            label.u-visually-hidden(for='email') Email
+            input#email.c-field(
+              type='email',
+              name='email',
+              placeholder='Email',
+              autocomplete='email',
+              required
+            )
+            label.u-visually-hidden(for='message') Message
+            textarea#message.c-field.c-field--message(
+              name='message',
+              placeholder='Message',
+              required
+            )
+            button.c-button.c-contact__send(type='submit') Send
+          address.c-contact__details
+            p.c-contact__label Phone
+            a.c-contact__value(href='tel:+123455555555') +1 234 5555-55-55
+            p.c-contact__label Email
+            a.c-contact__value(href='mailto:hello@nothing.com') hello@nothing.com
+            p.c-contact__label Address
+            p.c-contact__value 400 first ave.<br>suite 700<br>Minneapolis, MN 55401

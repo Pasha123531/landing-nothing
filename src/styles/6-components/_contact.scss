@@ -1,0 +1,66 @@
+@use '../2-tools/mq';
+
+.c-contact {
+  padding-block: 96px 64px;
+
+  &__grid {
+    row-gap: 48px;
+    margin-top: 48px;
+  }
+
+  &__form,
+  &__details {
+    grid-column: 1 / -1;
+  }
+
+  &__form {
+    display: grid;
+    gap: 16px;
+  }
+
+  &__send {
+    width: 100%;
+    margin-top: 16px;
+  }
+
+  &__details {
+    font-style: normal;
+  }
+
+  &__label {
+    margin: 24px 0 8px;
+    color: #9393a3;
+    font-family: var(--font-heading);
+    font-size: 14px;
+  }
+
+  &__label:first-child {
+    margin-top: 0;
+  }
+
+  &__value {
+    margin: 0;
+    color: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  &__value:hover {
+    text-decoration: underline;
+  }
+
+  @include mq.mq(tablet) {
+    padding-block: 120px;
+  }
+
+  @include mq.mq(desktop) {
+    &__form {
+      grid-column: 1 / 6;
+    }
+
+    &__details {
+      grid-column: 7 / -1;
+    }
+  }
+}

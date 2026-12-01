@@ -1,0 +1,47 @@
+@use '../2-tools/mq';
+
+.c-about {
+  padding-top: 48px;
+
+  &__title,
+  &__text {
+    grid-column: 1 / -1;
+  }
+
+  &__text {
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  &__paragraph {
+    margin: 0 0 24px;
+  }
+
+  &__paragraph:last-child {
+    margin-bottom: 0;
+  }
+
+  @include mq.mq(tablet) {
+    padding-top: 64px;
+
+    &__title {
+      grid-column: 1 / 4;
+    }
+
+    &__text {
+      grid-column: 4 / -1;
+      margin-top: 0;
+    }
+  }
+
+  @include mq.mq(desktop) {
+    &__title {
+      grid-column: 1 / 7;
+    }
+
+    &__text {
+      grid-column: 7 / -1;
+    }
+  }
+}

@@ -1,0 +1,51 @@
+@use '../2-tools/mq';
+
+.c-hero {
+  position: relative;
+  min-height: 568px;
+  height: 100svh;
+  overflow: hidden;
+
+  &__image {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__content {
+    position: absolute;
+    right: 0;
+    bottom: 40px;
+    left: 0;
+  }
+
+  &__title {
+    max-width: 280px;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  @include mq.mq(tablet) {
+    &__content {
+      bottom: 64px;
+    }
+
+    &__title {
+      max-width: 392px;
+      font-size: var(--hero-heading-tablet);
+    }
+  }
+
+  @include mq.mq(desktop) {
+    &__content {
+      bottom: 92px;
+    }
+
+    &__title {
+      max-width: 498px;
+      font-size: var(--hero-heading-desktop);
+    }
+  }
+}

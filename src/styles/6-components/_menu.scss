@@ -1,0 +1,99 @@
+@use '../2-tools/mq';
+
+.c-menu {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  overflow-y: auto;
+  background: #e5e6e8;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+
+  &:target {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 24px;
+  }
+
+  &__logo-image {
+    display: block;
+    width: 126px;
+    height: auto;
+  }
+
+  &__close {
+    display: flex;
+    color: inherit;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  &__link {
+    color: inherit;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  &__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 8px;
+  }
+
+  &__phone,
+  &__order {
+    display: block;
+    width: fit-content;
+    color: inherit;
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+  }
+
+  &__phone {
+    margin-top: 40px;
+  }
+
+  &__order {
+    margin-top: 16px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid currentcolor;
+    text-transform: uppercase;
+  }
+
+  @include mq.mq(tablet) {
+    &__header {
+      padding-block: 32px;
+    }
+
+    &__logo-image {
+      width: 172px;
+    }
+
+    &__nav {
+      margin-top: 56px;
+    }
+  }
+}
